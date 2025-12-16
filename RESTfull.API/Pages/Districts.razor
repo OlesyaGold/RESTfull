@@ -1,0 +1,78 @@
+@page "/districts"
+@inject DistrictRepository DistrictRepo
+
+<PageTitle>Районы Санкт-Петербурга</PageTitle>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">
+            <i class="fas fa-map-marked-alt me-2"></i>
+            Районы Санкт-Петербурга
+        </h2>
+        @if (districts != null)
+        {
+            <span class="badge bg-primary rounded-pill fs-5">@districts.Count() районов</span>
+        }
+    </div>
+
+    @if (districts == null)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+            <p class="mt-3 text-muted">Загрузка данных...</p>
+        </div>
+    }
+    else if (!districts.Any())
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            Районы не найдены.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var district in districts)
+            {
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="district-card">
+                        <div class="district-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="district-name">
+                            @district.Name
+                        </div>
+                        @if (!string.IsNullOrEmpty(district.Description))
+                        {
+                            <p class="text-muted small mb-3">@district.Description</p>
+                        }
+                        <div class="district-info">
+                            <div class="district-info-item">
+                                <span class="value">@district.AreaKm2.ToString("F1")</span>
+                                <span class="label">км²</span>
+                            </div>
+                            @if (district.EstablishedYear.HasValue)
+                            {
+                                <div class="district-info-item">
+                                    <span class="value">@district.EstablishedYear</span>
+                                    <span class="label">Основан</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private IEnumerable<District>? districts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        districts = await DistrictRepo.GetAllAsync();
+    }
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демография Санкт-Петербурга - Аналитическая панель</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line me-2"></i>
+                Демография Санкт-Петербурга
+            </a>
+            <span class="navbar-text text-white">
+                Модуль управления демографической информацией
+            </span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-city me-3"></i>
+                        Санкт-Петербург
+                    </h1>
+                    <p class="lead">Интерактивная панель демографической статистики северной столицы России</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="stat-card">
+                        <h3 id="totalPopulation" class="display-5 fw-bold text-primary">...</h3>
+                        <p class="text-muted">Население (2023)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Districts Section -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marked-alt me-2"></i>
+                    Районы Санкт-Петербурга
+                </h2>
+                <span class="badge bg-primary rounded-pill" id="districtCount">10 районов</span>
+            </div>
+            <div class="row g-4" id="districtsContainer">
+                <!-- Districts will be loaded here -->
+                <div class="col-12 text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Загрузка...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Population Trend Chart -->
+        <section class="mb-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="section-title mb-4">
+                        <i class="fas fa-chart-area me-2"></i>
+                        Динамика населения (1990-2023)
+                    </h2>
+                    <canvas id="populationTrendChart" height="80"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demographics Grid -->
+        <div class="row g-4 mb-5">
+            <!-- Age Distribution -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5 mb-4">
+                            <i class="fas fa-users me-2"></i>
+                            Возрастная структура (2023)
+                        </h3>
+                        <canvas id="ageDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demographic Indicators -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5 mb-4">
+                            <i class="fas fa-heartbeat me-2"></i>
+                            Демографические показатели (2023)
+                        </h3>
+                        <div id="demographicIndicators">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary spinner-border-sm" role="status">
+                                    <span class="visually-hidden">Загрузка...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gender Distribution -->
+        <section class="mb-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="section-title mb-4">
+                        <i class="fas fa-venus-mars me-2"></i>
+                        Гендерное распределение по годам
+                    </h2>
+                    <canvas id="genderDistributionChart" height="60"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Year Comparison -->
+        <section class="mb-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="section-title mb-4">
+                        <i class="fas fa-balance-scale me-2"></i>
+                        Сравнение демографических показателей
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Первый год</label>
+                            <select class="form-select" id="year1Select">
+                                <option value="1990">1990</option>
+                                <option value="2000" selected>2000</option>
+                                <option value="2010">2010</option>
+                                <option value="2015">2015</option>
+                                <option value="2020">2020</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Второй год</label>
+                            <select class="form-select" id="year2Select">
+                                <option value="1990">1990</option>
+                                <option value="2000">2000</option>
+                                <option value="2010">2010</option>
+                                <option value="2015">2015</option>
+                                <option value="2020">2020</option>
+                                <option value="2023" selected>2023</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="comparisonResults" class="mt-4">
+                        <!-- Comparison will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-database me-2"></i>
+                Модуль управления демографической информацией Санкт-Петербурга
+            </p>
+            <small class="text-muted">Данные основаны на реальной статистике 1990-2023 гг.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
